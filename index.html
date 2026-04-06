@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>BTL-WedXLA</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div id="page1" class="page welcome-page">
+      <div class="welcome-banner"><h1>WELCOME!</h1></div>
+      <div class="new-project-btn" onclick="triggerFileInput()">
+        <div class="plus-circle"><i class="fas fa-plus"></i></div>
+        <p>NEW PROJECT</p>
+      </div>
+      <div class="recent-section">
+        <div class="section-header">
+          <h3>Recent project</h3>
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchBar"
+              placeholder="Search..."
+              oninput="searchProject()"
+            />
+            <i class="fas fa-search search-icon"></i>
+          </div>
+        </div>
+        <div id="projectList" class="project-list"></div>
+      </div>
+      <input
+        type="file"
+        id="imageInput"
+        style="display: none"
+        onchange="handleFileUpload(event)"
+        accept="image/*"
+      />
+    </div>
+
+    <div id="page2" class="page editor-page" style="display: none">
+      <div class="editor-header">
+        <button class="back-home-btn" onclick="confirmGoHome()">
+          <i class="fas fa-home"></i> Trang chủ
+        </button>
+        <div
+          style="
+            margin-left: auto;
+            color: #5db9ba;
+            font-weight: bold;
+            font-size: 14px;
+          "
+        >
+          Nhóm 9
+        </div>
+      </div>
+
+      <div class="editor-main-layout">
+        <div class="canvas-section">
+          <div id="canvas-container" class="canvas-container">
+            <img id="image-to-edit" class="image-to-edit" src="" alt="" />
+            <div id="sample-text" class="sample-placeholder">SAMPLE</div>
+          </div>
+          <button
+            id="export-button"
+            class="action-export-btn"
+            onclick="openExportModal()"
+          >
+            EXPORT
+          </button>
+        </div>
+
+        <div class="right-toolbar-panel">
+          <div class="icon-tab-strip">
+            <div
+              class="icon-tab active"
+              data-tab="transform"
+              title="Cắt và Xoay"
+            >
+              <i class="fas fa-crop-alt"></i>
+            </div>
+            <div
+              class="icon-tab"
+              data-tab="adjust"
+              title="Độ sáng và Tương phản"
+            >
+              <i class="fas fa-sun"></i>
+            </div>
+            <div class="icon-tab" data-tab="upscale" title="Scale & Đổi cỡ">
+              <i class="fas fa-expand-arrows-alt"></i>
+            </div>
+            <div class="icon-tab" data-tab="filters" title="Bộ lọc màu">
+              <i class="fas fa-border-all"></i>
+            </div>
+          </div>
+
+          <div class="control-content-panel">
+            <div id="transform-controls" class="tab-content active">
+              <div class="control-group">
+                <label>Chiều cao</label>
+                <input
+                  type="number"
+                  id="input-height"
+                  class="dark-input"
+                  onchange="setCropDimension()"
+                />
+              </div>
+              <div class="control-group">
+                <label>Chiều rộng</label>
+                <input
+                  type="number"
+                  id="input-width"
+                  class="dark-input"
+                  onchange="setCropDimension()"
+                />
+              </div>
+              <div class="control-group">
+                <label>Xoay, Lật & Cắt</label>
+                <div class="action-buttons-row">
+                  <button
+                    title="Cắt ảnh"
+                    class="dark-action-btn"
+                    onclick="applyCrop()"
+                    style="background: #5db9ba"
+                  >
+                    <i class="fas fa-cut"></i>
+                  </button>
+                  <button
+                    title="Xoay trái 90°"
+                    class="dark-action-btn"
+                    onclick="transformImage('rotate', -90)"
+                  >
+                    <i class="fas fa-undo"></i>
+                  </button>
+                  <button
+                    title="Xoay phải 90°"
+                    class="dark-action-btn"
+                    onclick="transformImage('rotate', 90)"
+                  >
+                    <i class="fas fa-redo"></i>
+                  </button>
+                  <button
+                    title="Lật ngang"
+                    class="dark-action-btn"
+                    onclick="transformImage('flipH')"
+                  >
+                    <i class="fas fa-arrows-alt-h"></i>
+                  </button>
+                  <button
+                    title="Lật dọc"
+                    class="dark-action-btn"
+                    onclick="transformImage('flipV')"
+                  >
+                    <i class="fas fa-arrows-alt-v"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="adjust-controls" class="tab-content">
+              <div class="control-group">
+                <label>Độ sáng</label>
+                <input
+                  type="range"
+                  id="brightness-slider"
+                  class="custom-slider"
+                  min="0"
+                  max="200"
+                  value="100"
+                  oninput="applyFilters()"
+                  onchange="saveState()"
+                />
+              </div>
+              <div class="control-group" style="margin-top: 15px">
+                <label>Độ tương phản</label>
+                <input
+                  type="range"
+                  id="contrast-slider"
+                  class="custom-slider"
+                  min="50"
+                  max="200"
+                  value="100"
+                  oninput="applyFilters()"
+                  onchange="saveState()"
+                />
+              </div>
+            </div>
+
+            <div id="upscale-controls" class="tab-content">
+              <h3 class="panel-title">Scale & Resize</h3>
+              <div class="radio-group">
+                <label class="radio-label"
+                  ><input
+                    type="radio"
+                    name="upscale"
+                    value="1"
+                    checked
+                    onchange="upscaleImage(1)"
+                  /><span class="custom-radio"></span> Hiện tại (1x)</label
+                >
+                <label class="radio-label"
+                  ><input
+                    type="radio"
+                    name="upscale"
+                    value="0.5"
+                    onchange="upscaleImage(0.5)"
+                  /><span class="custom-radio"></span> Thu nhỏ 0.5x</label
+                >
+                <label class="radio-label"
+                  ><input
+                    type="radio"
+                    name="upscale"
+                    value="2"
+                    onchange="upscaleImage(2)"
+                  /><span class="custom-radio"></span> Phóng to 2x</label
+                >
+                <label class="radio-label"
+                  ><input
+                    type="radio"
+                    name="upscale"
+                    value="4"
+                    onchange="upscaleImage(4)"
+                  /><span class="custom-radio"></span> Phóng to 4x</label
+                >
+              </div>
+            </div>
+
+            <div id="filters-controls" class="tab-content">
+              <div class="filter-grid">
+                <div
+                  class="filter-card active"
+                  onclick="selectFilter('none', this)"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    alt=""
+                  /><span>NORMAL</span>
+                </div>
+                <div class="filter-card" onclick="selectFilter('vivid', this)">
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: saturate(150%) contrast(110%)"
+                  /><span>VIVID</span>
+                </div>
+                <div
+                  class="filter-card"
+                  onclick="selectFilter('vintage', this)"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: sepia(40%) contrast(85%) brightness(110%)"
+                  /><span>VINTAGE</span>
+                </div>
+                <div class="filter-card" onclick="selectFilter('warm', this)">
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: sepia(30%) saturate(140%)"
+                  /><span>WARM</span>
+                </div>
+                <div class="filter-card" onclick="selectFilter('cool', this)">
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: sepia(30%) hue-rotate(180deg) saturate(120%)"
+                  /><span>COOL</span>
+                </div>
+                <div class="filter-card" onclick="selectFilter('sepia', this)">
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: sepia(100%)"
+                  /><span>SEPIA</span>
+                </div>
+                <div
+                  class="filter-card"
+                  onclick="selectFilter('grayscale', this)"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=150"
+                    style="filter: grayscale(100%)"
+                  /><span>GRAYSCALE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="exportModal" class="modal-overlay" style="display: none">
+      <div class="export-modal-box">
+        <div class="export-layout">
+          <div class="export-left">
+            <div class="export-preview-container">
+              <img id="export-preview-img" src="" alt="Preview" />
+            </div>
+            <div class="export-size-text" id="export-file-size">
+              Dung lượng: Đang tính...
+            </div>
+          </div>
+          <div class="export-right">
+            <div class="export-form-group">
+              <label>Tên:</label
+              ><input type="text" id="exportFileName" value="haidev_edit" />
+            </div>
+            <div class="export-form-group">
+              <label>Định dạng:</label>
+              <select id="exportFormat" onchange="updateExportPreview()">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WEBP</option>
+              </select>
+            </div>
+            <div class="export-actions">
+              <button class="btn-cancel" onclick="closeExportModal()">
+                CANCEL
+              </button>
+              <button class="btn-export" onclick="proceedExportDownload()">
+                EXPORT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="homeModal" class="modal-overlay" style="display: none">
+      <div class="modal-content">
+        <p
+          style="
+            color: #666;
+            margin: 15px 0 25px 0;
+            font-size: 15px;
+            line-height: 1.5;
+          "
+        >
+          Bạn có chắc chắn muốn quay lại Trang chủ?<br />Các thay đổi
+          <b>CHƯA LƯU</b> sẽ bị mất vĩnh viễn.
+        </p>
+        <div class="modal-buttons">
+          <button class="cancel-btn" onclick="closeHomeModal()">Ở lại</button
+          ><button class="confirm-btn" onclick="proceedGoHome()">
+            Vẫn thoát
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="deleteModal" class="modal-overlay" style="display: none">
+      <div class="modal-content">
+        <p
+          style="
+            color: #666;
+            margin: 15px 0 25px 0;
+            font-size: 15px;
+            line-height: 1.5;
+          "
+        >
+          Bạn có chắc chắn muốn xóa ảnh này?<br />Hành động này
+          <b style="color: #6ecccb">không thể hoàn tác</b>.
+        </p>
+        <div class="modal-buttons">
+          <button class="cancel-btn" onclick="closeDeleteModal()">Hủy</button
+          ><button
+            class="confirm-btn"
+            style="background-color: #6ecccb"
+            onclick="confirmDeleteProject()"
+          >
+            Xóa luôn
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>

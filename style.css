@@ -1,0 +1,701 @@
+/* =========================================
+   1. CẤU HÌNH CHUNG & KHÓA BỐ CỤC
+   ========================================= */
+body {
+    background-color: #d8edf0;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    min-width: 1200px;
+    min-height: 700px;
+    overflow: auto;
+}
+
+.page {
+    height: 100vh;
+    min-height: 700px;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* =========================================
+   2. TRANG 1: WELCOME & DANH SÁCH
+   ========================================= */
+.welcome-banner {
+    background: #5db9ba;
+    color: white;
+    text-align: center;
+    border-radius: 20px;
+    padding: 40px 0;
+    margin-bottom: 20px;
+}
+
+.welcome-banner h1 {
+    margin: 0;
+    font-size: 60px;
+    font-weight: lighter;
+    letter-spacing: 2px;
+}
+
+.new-project-btn {
+    background: white;
+    width: 280px;
+    margin: 30px auto;
+    text-align: center;
+    border-radius: 25px;
+    cursor: pointer;
+    padding: 25px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.new-project-btn:hover {
+    transform: translateY(-5px);
+}
+
+.plus-circle {
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border: 4px solid #5db9ba;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plus-circle i {
+    font-size: 30px;
+    color: #5db9ba;
+}
+
+.new-project-btn p {
+    margin: 0;
+    color: #5db9ba;
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.recent-section {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.search-container {
+    background: #d8edf0;
+    border: 3px solid #5db9ba;
+    border-radius: 25px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+}
+
+#searchBar {
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 180px;
+    font-size: 16px;
+    outline: none;
+    color: #333;
+}
+
+.search-icon {
+    color: #5db9ba;
+    font-size: 18px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 350px;
+    overflow-y: auto;
+}
+
+.project-item {
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.project-item:hover {
+    transform: scale(1.02);
+}
+
+.project-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.project-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.project-info p {
+    margin: 0;
+    font-weight: bold;
+    color: #333;
+    font-size: 18px;
+}
+
+.project-time {
+    font-size: 12px;
+    color: #888;
+}
+
+.delete-btn {
+    background: transparent;
+    color: #ff5252;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 10px;
+    transition: 0.2s;
+    border-radius: 50%;
+}
+
+.delete-btn:hover {
+    background: rgba(255, 82, 82, 0.1);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   3. TRANG 2: EDITOR CHÍNH & HEADER
+   ========================================= */
+.editor-page {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-header {
+    width: 100%;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.6);
+    border-bottom: 2px solid rgba(93, 185, 186, 0.3);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.back-home-btn {
+    background: transparent;
+    color: #5db9ba;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.back-home-btn:hover {
+    color: #4a9d9e;
+    transform: translateX(-3px);
+}
+
+.editor-main-layout {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+    padding: 20px 50px;
+    box-sizing: border-box;
+    align-items: flex-start;
+}
+
+.canvas-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    height: 100%;
+}
+
+.canvas-container { 
+    width: 100%; 
+    height: 80%; 
+    max-width: 100%;
+    max-height: 100%;
+    position: relative;
+    /* --- TUYỆT CHIÊU LÀM TÀNG HÌNH PHẦN THỪA --- */
+    background: transparent; /* Xóa sạch nền đen/trắng thừa */
+    border: none;            /* Xóa viền bao quanh */
+    box-shadow: none;        /* Xóa đổ bóng */
+    /* ------------------------------------------ */
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    overflow: hidden; 
+}
+
+.image-to-edit {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.sample-placeholder {
+    position: absolute;
+    font-size: 100px;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    letter-spacing: 5px;
+}
+
+.action-export-btn {
+    background: #5db9ba;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s;
+}
+
+.action-export-btn:hover {
+    background: #4a9d9e;
+}
+
+/* TOOLBAR */
+.right-toolbar-panel {
+    width: 340px;
+    height: 90%;
+    background: white;
+    border-radius: 30px;
+    border-left: 10px solid #5db9ba;
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.icon-tab-strip {
+    width: 70px;
+    background: white;
+    border-right: 2px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.icon-tab {
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5db9ba;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-tab.active {
+    background: #5db9ba;
+    color: white;
+}
+
+.control-content-panel {
+    flex: 1;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.control-group label {
+    color: #5db9ba;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.dark-input {
+    width: 100%;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.action-buttons-row {
+    display: flex;
+    gap: 12px;
+}
+
+.dark-action-btn {
+    width: 50px;
+    height: 50px;
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* UI DENOISE & SLIDER & FILTER */
+.panel-title {
+    color: #5db9ba;
+    text-align: center;
+    font-size: 22px;
+    font-weight: normal;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.custom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #5db9ba;
+    border-radius: 2px;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #5db9ba;
+    cursor: pointer;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-left: 30px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #5db9ba;
+    font-size: 16px;
+    position: relative;
+}
+
+.radio-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.custom-radio {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #5db9ba;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: inline-block;
+    position: relative;
+}
+
+.radio-label input:checked~.custom-radio::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: #5db9ba;
+    border-radius: 50%;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.filter-card {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+    font-size: 11px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    color: #666;
+}
+
+.filter-card.active {
+    border-color: #5db9ba;
+    color: #5db9ba;
+}
+
+.filter-card img {
+    width: 100%;
+    height: 50px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* MODAL CHUNG */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-top: 8px solid #5db9ba;
+    animation: popIn 0.3s ease-out;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    font-size: 22px;
+    color: #5db9ba;
+}
+
+.modal-content b {
+    color: #5db9ba;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.modal-content input:focus {
+    border-color: #5db9ba;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cancel-btn,
+.confirm-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.cancel-btn {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.confirm-btn {
+    background: #5db9ba;
+    color: white;
+}
+
+.confirm-btn:hover {
+    filter: brightness(0.9);
+}
+
+/* =========================================
+   GIAO DIỆN BẢNG EXPORT MỚI (MÀU XANH MÒNG KÉT)
+   ========================================= */
+.export-modal-box {
+    background-color: #4a9d9e;
+    border-radius: 20px;
+    width: 650px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.3s ease-out;
+}
+
+.export-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.export-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.export-preview-container {
+    width: 100%;
+    height: 200px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.export-preview-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.export-size-text {
+    color: white;
+    font-size: 16px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.export-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.export-form-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.export-form-group label {
+    color: white;
+    font-size: 16px;
+    width: 90px;
+}
+
+.export-form-group input,
+.export-form-group select {
+    flex: 1;
+    background: #2b3a3a;
+    color: white;
+    border: 1px solid #66b5b6;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+}
+
+.export-form-group input:focus,
+.export-form-group select:focus {
+    border-color: white;
+}
+
+.export-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.btn-cancel,
+.btn-export {
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancel,
+.btn-export {
+    background: white;
+    color: #4a9d9e;
+}
+
+.btn-cancel:hover,
+.btn-export:hover {
+    background: #e0e0e0;
+}
