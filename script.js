@@ -4,7 +4,6 @@ let currentPresetFilter = "";
 let currentDeleteId = null; 
 let finalCanvasCache = null; 
 
-// Biến "Két sắt" lưu ảnh gốc để Scale chuẩn
 let baseScaleSrc = null; 
 let currentScaleValue = 1;
 
@@ -71,7 +70,7 @@ function saveState() {
 }
 
 function applyState(state) {
-    // Phục hồi lại Két sắt
+    // Phục hồi lại 
     baseScaleSrc = state.baseScaleSrc || null;
     currentScaleValue = state.upscale || 1;
 
